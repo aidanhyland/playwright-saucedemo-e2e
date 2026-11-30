@@ -1,0 +1,20 @@
+{
+  "name": "playwright-saucedemo-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end UI test suite for an e-commerce web app, built with Playwright + TypeScript using the Page Object Model.",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

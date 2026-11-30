@@ -1,0 +1,20 @@
+export interface Product {
+  name: string;
+  slug: string;
+  price: number;
+}
+
+export const PRODUCTS: Product[] = [
+  { name: 'Sauce Labs Backpack', slug: 'sauce-labs-backpack', price: 29.99 },
+  { name: 'Sauce Labs Bike Light', slug: 'sauce-labs-bike-light', price: 9.99 },
+  { name: 'Sauce Labs Bolt T-Shirt', slug: 'sauce-labs-bolt-t-shirt', price: 15.99 },
+  { name: 'Sauce Labs Fleece Jacket', slug: 'sauce-labs-fleece-jacket', price: 49.99 },
+  { name: 'Sauce Labs Onesie', slug: 'sauce-labs-onesie', price: 7.99 },
+  { name: 'Test.allTheThings() T-Shirt (Red)', slug: 'test.allthethings()-t-shirt-(red)', price: 15.99 },
+];
+
+export const byName = (name: string): Product => {
+  const product = PRODUCTS.find((p) => p.name === name);
+  if (!product) throw new Error(`Unknown product: ${name}`);
+  return product;
+};
