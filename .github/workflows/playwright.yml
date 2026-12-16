@@ -16,6 +16,15 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, firefox, mobile-chrome]
+        # Browsers each project needs. The 'setup' project (login) has no browser set, so it runs in
+        # Playwright's default, Chromium; every job therefore needs chromium, and firefox needs both.
+        include:
+          - project: chromium
+            browsers: chromium
+          - project: firefox
+            browsers: chromium firefox
+          - project: mobile-chrome
+            browsers: chromium
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +33,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npx playwright install --with-deps
+      # Only this job's browsers, and one retry: apt mirrors (e.g. packages.microsoft.com) occasionally
+      # return 403 for a few minutes, which failed run 49853296964 before any test ran.
+      - name: Install Playwright browsers
+        run: |
+          npx playwright install --with-deps ${{ matrix.browsers }} || {
+            echo "::warning::Browser install failed; retrying once in 30s"
+            sleep 30
+            npx playwright install --with-deps ${{ matrix.browsers }}
+          }
       - run: npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
